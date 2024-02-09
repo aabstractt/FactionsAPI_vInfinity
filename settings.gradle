@@ -1,3 +1,4 @@
 rootProject.name = "FactionsAPI"
 
-include("api", "chorpi")
+include 'api'
+include 'chorpi'

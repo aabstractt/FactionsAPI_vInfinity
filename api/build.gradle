@@ -1,0 +1,3 @@
+dependencies {
+    compileOnly(this.libs.apacheCommons.get())
+}
