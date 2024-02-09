@@ -23,5 +23,5 @@ plorexserver = "it.bitrule.plorex:server:2023.1115.0"
 plorexshared = "it.bitrule.plorex:shared:2023.1201.1"
 
 mot = "cn.nukkit:nukkit:MOT-SNAPSHOT"
-chorpi = "it.bitrule.chorpi:chorpi:2024.0202.3"
+chorpi = "it.bitrule.chorpi:chorpi:2024.0209.4"
 miwiklark = "it.bitrule.miwiklark:miwiklark-core:2024.0115.8"

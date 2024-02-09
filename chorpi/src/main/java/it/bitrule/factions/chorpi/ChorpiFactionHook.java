@@ -13,21 +13,6 @@ import org.jetbrains.annotations.Nullable;
 public final class ChorpiFactionHook implements FactionHook {
 
     /**
-     * Checks if the Chorpi API is available.
-     *
-     * @return True if the Chorpi API is available, false otherwise.
-     */
-    public static boolean canHook() {
-        try {
-            Class.forName("it.bitrule.chorpi.Chorpi");
-
-            return true;
-        } catch (Exception e) {
-            return false;
-        }
-    }
-
-    /**
      * Returns the name of the faction at the given position.
      *
      * @param position The position to check for a faction.
@@ -93,13 +78,12 @@ public final class ChorpiFactionHook implements FactionHook {
      */
     @Override
     public @Nullable TimestampTimer getProfileTimer(@NonNull Player source, int id) {
-        throw new UnsupportedOperationException("Not implemented yet");
-//        return (TimestampTimer) ServerRegistry.getInstance()
-//                .getProfileObjectCache()
-//                .findById(source.getLoginChainData().getXUID())
-//                .map(profile -> profile.getTimer(id))
-//                .filter(timer -> timer instanceof TimestampTimer)
-//                .orElse(null);
+        return (TimestampTimer) ServerRegistry.getInstance()
+                .getProfileObjectCache()
+                .findById(source.getLoginChainData().getXUID())
+                .map(profile -> profile.getTimer(id))
+                .filter(timer -> timer instanceof TimestampTimer)
+                .orElse(null);
     }
 
     /**
@@ -110,11 +94,10 @@ public final class ChorpiFactionHook implements FactionHook {
      */
     @Override
     public void addProfileTimer(@NonNull Player source, @NonNull TimestampTimer timestampTimer) {
-        throw new UnsupportedOperationException("Not implemented yet");
-//        ServerRegistry.getInstance()
-//                .getProfileObjectCache()
-//                .findById(source.getLoginChainData().getXUID())
-//                .ifPresent(profile -> profile.addTimer(timestampTimer));
+        ServerRegistry.getInstance()
+                .getProfileObjectCache()
+                .findById(source.getLoginChainData().getXUID())
+                .ifPresent(profile -> profile.addTimer(timestampTimer));
     }
 
     /**
