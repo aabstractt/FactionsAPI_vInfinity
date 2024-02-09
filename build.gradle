@@ -1,0 +1,67 @@
+import it.bitrule.plorex.script.ASpotlessPlugin
+import it.bitrule.plorex.script.CommonPlugin
+import it.bitrule.plorex.script.PublishPlugin
+
+plugins {
+    id 'java'
+    id 'maven-publish'
+    id 'idea'
+    id 'com.github.johnrengelman.shadow' version '7.0.0'
+}
+
+//Automatically download dependencies source code
+idea {
+    module {
+        downloadSources = true
+        downloadJavadoc = false
+    }
+}
+
+subprojects {
+    version = rootProject.version
+
+    apply plugin: ASpotlessPlugin
+    apply plugin: PublishPlugin
+    apply plugin: CommonPlugin
+    apply plugin: 'com.github.johnrengelman.shadow'
+    apply plugin: 'java'
+
+    repositories {
+        mavenLocal()
+    }
+
+    dependencies {
+        compileOnly this.libs.annotations.get()
+        compileOnly this.libs.lombok.get()
+        compileOnly this.libs.mot.get()
+
+        compileOnly this.libs.cyrusShared.get()
+        compileOnly this.libs.plorexshared.get()
+
+        annotationProcessor(this.libs.lombok.get())
+    }
+
+    java {
+        withSourcesJar()
+    }
+
+    tasks {
+        build {
+            dependsOn(spotlessApply)
+            dependsOn(shadowJar)
+        }
+
+        shadowJar {
+            archiveFileName.set(rootProject.name + "-v" + version + ".jar")
+        }
+
+        compileJava {
+            options.encoding = "UTF-8"
+            options.compilerArgs.add("-Xpkginfo:always")
+        }
+    }
+
+    tasks.withType(AbstractCopyTask).configureEach {
+        duplicatesStrategy = DuplicatesStrategy.INCLUDE
+    }
+}
