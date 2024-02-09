@@ -1,3 +1,3 @@
-rootProject.name = "gradle-template"
+rootProject.name = "FactionsAPI"
 
-include("shared")
+include("api", "chorpi")

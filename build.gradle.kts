@@ -5,12 +5,17 @@ import it.bitrule.plorex.script.PublishPlugin
 plugins {
     id("java")
     id("maven-publish")
+    id("idea")
     alias(libs.plugins.shadow)
 }
 
-group = "it.bitrule.plorex"
-// TODO: Revision = Year.Month:Day.ReleaseNumber
-version = findProperty("release") as String? ?: "UNSTABLE"
+//Automatically download dependencies source code
+idea {
+    module {
+        isDownloadSources = true
+        isDownloadJavadoc = false
+    }
+}
 
 subprojects {
     version = rootProject.version
@@ -28,9 +33,25 @@ subprojects {
     dependencies {
         implementation(rootProject.libs.annotations.get())
         implementation(rootProject.libs.lombok.get())
-        implementation("team.unnamed:inject:2.0.0")
+        compileOnly(rootProject.libs.mot.get())
+
+        compileOnly(rootProject.libs.cyrusShared.get())
+        compileOnly(rootProject.libs.plorexshared.get())
 
         annotationProcessor(rootProject.libs.lombok.get())
+    }
+
+    java {
+        withSourcesJar()
+    }
+
+    tasks.compileJava {
+        options.encoding = "UTF-8"
+        options.compilerArgs.add("-Xpkginfo:always")
+    }
+
+    tasks.withType<AbstractCopyTask>() {
+        duplicatesStrategy = DuplicatesStrategy.INCLUDE
     }
 
     tasks {
