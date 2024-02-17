@@ -2,6 +2,7 @@ package it.bitrule.factions.chorpi;
 
 import cn.nukkit.Player;
 import cn.nukkit.level.Position;
+import it.bitrule.chorpi.faction.FactionData;
 import it.bitrule.chorpi.profile.Profile;
 import it.bitrule.chorpi.registry.FactionRegistry;
 import it.bitrule.chorpi.registry.ServerRegistry;
@@ -36,7 +37,7 @@ public final class ChorpiFactionHook implements FactionHook {
     public boolean isSystemFaction(@NonNull Position position) {
         return FactionRegistry.getInstance()
                 .getFactionByPosition(position)
-                .filter(faction -> faction.isSystem() && !ServerRegistry.isWilderness(faction))
+                .filter(faction -> faction.getFactionData().hasOption(FactionData.Options.NO_ABILITIES))
                 .isPresent();
     }
 
