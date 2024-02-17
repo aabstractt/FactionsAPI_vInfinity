@@ -9,7 +9,7 @@ public abstract class TimestampTimer extends Timer {
 
     protected final long timestamp;
 
-    protected TimestampTimer(int id, long timestamp) {
+    public TimestampTimer(int id, long timestamp) {
         super(id);
 
         this.timestamp = timestamp;

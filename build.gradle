@@ -37,6 +37,7 @@ subprojects {
 
         compileOnly this.libs.cyrusShared.get()
         compileOnly this.libs.plorexshared.get()
+        compileOnly this.libs.miwiklark.get()
 
         annotationProcessor(this.libs.lombok.get())
     }

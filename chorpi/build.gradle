@@ -2,5 +2,4 @@ dependencies {
     implementation project(":api")
 
     compileOnly(libs.chorpi.get())
-    compileOnly(libs.miwiklark.get())
 }

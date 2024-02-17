@@ -7,7 +7,7 @@ import org.jetbrains.annotations.Nullable;
 @RequiredArgsConstructor @Data
 public abstract class Timer {
 
-    private final int id;
+    protected final int id;
 
     public abstract long getRemaining();
 
