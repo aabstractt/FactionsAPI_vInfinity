@@ -41,6 +41,8 @@ public final class EntityEffectUpdateListener implements Listener {
                 ((Player) entity).getLoginChainData().getXUID()
         ));
 
+        hologram.mount((Player) entity);
+
         this.factionHook.getHologramXuidCache().add(hologram.getEntityId(), ((Player) entity).getLoginChainData().getXUID());
         this.factionHook.getHologramObjectCache().add(((Player) entity).getLoginChainData().getXUID(), hologram);
 
