@@ -1,5 +1,6 @@
 dependencies {
     implementation project(":api")
 
+    compileOnly(libs.cronclux.get())
     compileOnly(libs.chorpi.get())
 }

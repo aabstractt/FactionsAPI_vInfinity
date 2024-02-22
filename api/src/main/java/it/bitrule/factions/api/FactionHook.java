@@ -70,6 +70,13 @@ public interface FactionHook {
     void removeProfileTimer(@NonNull Player source, int id);
 
     /**
+     * Remove the unsavable profile timer
+     *
+     * @param source The player to check.
+     */
+    void removeUnsavableProfileTimer(@NonNull Player source);
+
+    /**
      * Get the profile balance
      * @param source The player to check.
      * @return The profile balance.
@@ -96,4 +103,13 @@ public interface FactionHook {
      * @param amount The amount to remove.
      */
     void decreaseProfileBalance(@NonNull Player source, int amount);
+
+    /**
+     * Get the name showing for the viewer
+     * @param sourceXuid The XUID of the source player.
+     * @param viewerXuid The XUID of the viewer player.
+     * @param sourceName The name of the source player.
+     * @return The name showing for the viewer player.
+     */
+    @NonNull String getNameShowingFor(@NonNull String sourceXuid, @NonNull String viewerXuid, @NonNull String sourceName);
 }

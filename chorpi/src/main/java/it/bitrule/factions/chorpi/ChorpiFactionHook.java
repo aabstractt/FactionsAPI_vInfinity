@@ -2,16 +2,35 @@ package it.bitrule.factions.chorpi;
 
 import cn.nukkit.Player;
 import cn.nukkit.level.Position;
+import cn.nukkit.utils.TextFormat;
+import it.bitrule.chorpi.TranslationKey;
+import it.bitrule.chorpi.faction.Faction;
 import it.bitrule.chorpi.faction.FactionData;
 import it.bitrule.chorpi.profile.Profile;
 import it.bitrule.chorpi.registry.FactionRegistry;
 import it.bitrule.chorpi.registry.ServerRegistry;
+import it.bitrule.chorpi.timer.impl.StartingTimer;
+import it.bitrule.cronclux.entities.impl.Hologram;
 import it.bitrule.factions.api.FactionHook;
+import it.bitrule.factions.api.timer.SavableTimer;
 import it.bitrule.factions.api.timer.TimestampTimer;
+import it.bitrule.plorex.shared.utils.concurrency.LocalConcurrentObjectCache;
+import it.bitrule.plorex.shared.utils.concurrency.ObjectCache;
+import lombok.Data;
 import lombok.NonNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Objects;
+import java.util.UUID;
+
+@Data
 public final class ChorpiFactionHook implements FactionHook {
+
+    /**
+     * The hologram object cache
+     */
+    private final @NonNull ObjectCache<String, Hologram> hologramObjectCache = new LocalConcurrentObjectCache<>();
+    private final @NonNull ObjectCache<Long, String> hologramXuidCache = new LocalConcurrentObjectCache<>();
 
     /**
      * Returns the name of the faction at the given position.
@@ -116,6 +135,18 @@ public final class ChorpiFactionHook implements FactionHook {
     }
 
     /**
+     * Remove the unsavable profile timer
+     *
+     * @param source The player to check.
+     */
+    public void removeUnsavableProfileTimer(@NonNull Player source) {
+        ServerRegistry.getInstance()
+                .getProfileObjectCache()
+                .findById(source.getLoginChainData().getXUID())
+                .ifPresent(profile -> profile.getTimers().values().removeIf(timer -> !(timer instanceof SavableTimer)));
+    }
+
+    /**
      * Get the profile balance
      *
      * @param source The player to check.
@@ -172,5 +203,59 @@ public final class ChorpiFactionHook implements FactionHook {
                 .findById(source.getLoginChainData().getXUID())
                 .map(Profile::getProfileData)
                 .ifPresent(profileData -> profileData.setBalance(profileData.getBalance() - amount));
+    }
+
+    /**
+     * Get the name showing for the viewer player
+     * @param sourceXuid The XUID of the source player.
+     * @param viewerXuid The XUID of the viewer player.
+     * @param sourceName The name of the source player.
+     * @return The name showing for the viewer player.
+     */
+    public @NonNull String getNameShowingFor(@NonNull String sourceXuid, @NonNull String viewerXuid, @NonNull String sourceName) {
+        Profile sourceProfile = ServerRegistry.getInstance()
+                .getProfileObjectCache()
+                .findById(sourceXuid)
+                .orElse(null);
+        Profile viewerProfile = ServerRegistry.getInstance()
+                .getProfileObjectCache()
+                .findById(viewerXuid)
+                .orElse(null);
+
+        if (viewerProfile == null || !viewerProfile.isLoaded() || sourceProfile == null || !sourceProfile.isLoaded()) return TextFormat.RED + sourceName;
+        if (sourceProfile.hasTimer(StartingTimer.ID)) return TextFormat.GOLD + sourceName;
+
+        UUID factionId = sourceProfile.getProfileData().getFactionId();
+        if (factionId == null) return TextFormat.RED + sourceName;
+
+        Faction faction = FactionRegistry.getInstance()
+                .getFactionById(factionId)
+                .orElse(null);
+        if (faction == null) return TextFormat.RED + sourceName;
+
+        return (Objects.equals(factionId, viewerProfile.getProfileData().getFactionId()) ? TranslationKey.FACTION_TEAM_NAME_TAG : TranslationKey.FACTION_OPPONENT_NAME_TAG).build(
+                sourceName,
+                faction.getFactionData().getName(),
+                faction.getDeathsUntilRaidableStatus(),
+                faction.getDeathsUntilRaidable(false)
+        );
+    }
+
+    /**
+     * Tick the holograms!
+     */
+    public void tickHolograms() {
+        for (String key : this.hologramObjectCache.keys()) {
+            Hologram hologram = this.hologramObjectCache.findById(key).orElse(null);
+            if (hologram == null) continue;
+
+            Profile profile = ServerRegistry.getInstance()
+                    .getProfileObjectCache()
+                    .findById(key)
+                    .orElse(null);
+            if (profile == null) continue;
+
+            profile.toNukkitPlayer().ifPresent(source -> hologram.move(source.getLocation().add(0, 3.3, 0)));
+        }
     }
 }

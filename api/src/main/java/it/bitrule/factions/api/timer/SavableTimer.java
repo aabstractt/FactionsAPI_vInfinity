@@ -4,6 +4,7 @@ import cn.nukkit.Server;
 import it.bitrule.factions.api.event.LoadProfileTimerEvent;
 import it.bitrule.factions.api.timer.model.TimerModel;
 import lombok.NonNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.UUID;
 
@@ -30,14 +31,12 @@ public abstract class SavableTimer extends TimestampTimer {
      * @param model The model to create the timer from
      * @return The new SavableTimer
      */
-    public static @NonNull SavableTimer fromModel(@NonNull TimerModel model) {
+    public static @Nullable SavableTimer fromModel(@NonNull TimerModel model) {
         LoadProfileTimerEvent ev = new LoadProfileTimerEvent(model.getId(), model.getRemaining());
         Server.getInstance().getPluginManager().callEvent(ev);
 
         Class<? extends SavableTimer> clazz = ev.getTimerClass();
-        if (clazz == null) {
-            throw new NullPointerException("Class for " + ev.getTimerId() + " is null");
-        }
+        if (clazz == null) return null;
 
         try {
             return clazz.getConstructor(int.class, long.class).newInstance(ev.getTimerId(), System.currentTimeMillis() + ev.getRemaining());
