@@ -9,10 +9,12 @@ import it.bitrule.chorpi.faction.FactionData;
 import it.bitrule.chorpi.profile.Profile;
 import it.bitrule.chorpi.registry.FactionRegistry;
 import it.bitrule.chorpi.registry.ServerRegistry;
+import it.bitrule.chorpi.timer.impl.ArcherMarkTimer;
 import it.bitrule.chorpi.timer.impl.StartingTimer;
 import it.bitrule.cronclux.entities.impl.Hologram;
 import it.bitrule.factions.api.FactionHook;
 import it.bitrule.factions.api.timer.SavableTimer;
+import it.bitrule.factions.api.timer.Timer;
 import it.bitrule.factions.api.timer.TimestampTimer;
 import it.bitrule.plorex.shared.utils.concurrency.LocalConcurrentObjectCache;
 import it.bitrule.plorex.shared.utils.concurrency.ObjectCache;
@@ -233,11 +235,28 @@ public final class ChorpiFactionHook implements FactionHook {
                 .orElse(null);
         if (faction == null) return TextFormat.RED + sourceName;
 
-        return (Objects.equals(factionId, viewerProfile.getProfileData().getFactionId()) ? TranslationKey.FACTION_TEAM_NAME_TAG : TranslationKey.FACTION_OPPONENT_NAME_TAG).build(
+        Faction viewerFaction = viewerProfile.getProfileData().getFactionId() != null ? FactionRegistry.getInstance()
+                .getFactionById(viewerProfile.getProfileData().getFactionId())
+                .orElse(null) : null;
+
+        TranslationKey translationKey;
+        Timer timer = sourceProfile.getTimer(ArcherMarkTimer.ID);
+        if (timer instanceof ArcherMarkTimer && ((ArcherMarkTimer) timer).isEnemy(viewerProfile)) {
+            translationKey = TranslationKey.FACTION_ARCHER_MARKED_NAME_TAG;
+        } else if (viewerFaction != null && viewerFaction.isFactionFocused(factionId)) {
+            translationKey = TranslationKey.FACTION_OPPONENT_FOCUSED_NAME_TAG;
+        } else if (Objects.equals(factionId, viewerProfile.getProfileData().getFactionId())) {
+            translationKey = TranslationKey.FACTION_TEAM_NAME_TAG;
+        } else {
+            translationKey = TranslationKey.FACTION_OPPONENT_NAME_TAG;
+        }
+
+        return translationKey.build(
                 sourceName,
                 faction.getFactionData().getName(),
                 faction.getDeathsUntilRaidableStatus(),
-                faction.getDeathsUntilRaidable(false)
+                faction.getDeathsUntilRaidable(false),
+                TextFormat.colorize(faction.getRegenStatus().getSymbol())
         );
     }
 

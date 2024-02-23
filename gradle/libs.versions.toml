@@ -23,6 +23,6 @@ plorexserver = "it.bitrule.plorex:server:2023.1115.0"
 plorexshared = "it.bitrule.plorex:shared:2023.1201.1"
 
 mot = "cn.nukkit:nukkit:MOT-SNAPSHOT"
-chorpi = "it.bitrule.chorpi:chorpi:2024.0217.6"
+chorpi = "it.bitrule.chorpi:chorpi:2024.0222.9"
 miwiklark = "it.bitrule.miwiklark:miwiklark-core:2024.0115.8"
 cronclux = "it.bitrule.cronclux:cronclux:2024.0222.5"
