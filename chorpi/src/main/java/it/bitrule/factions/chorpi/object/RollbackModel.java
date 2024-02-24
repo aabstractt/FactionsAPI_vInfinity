@@ -1,5 +1,6 @@
 package it.bitrule.factions.chorpi.object;
 
+import cn.nukkit.Player;
 import cn.nukkit.item.Item;
 import cn.nukkit.level.Position;
 import it.bitrule.miwiklark.common.repository.model.IModel;
@@ -17,9 +18,27 @@ public final class RollbackModel implements IModel {
 
     private final @NonNull String deathDate;
     private final @NonNull Position deathPosition;
-    private final @NonNull List<Item> inventoryContents;
+    private final @NonNull List<RollbackItem> inventoryContents;
 
     private final @Nullable String killerName;
 
     private boolean applied = false;
+
+    /**
+     * Apply the rollback on the player
+     * @param source The player to apply the rollback on
+     */
+    public void applyOn(@NonNull Player source) {
+        source.getInventory().clearAll();
+        source.getCursorInventory().clearAll();
+        source.getOffhandInventory().clearAll();
+
+        for (RollbackItem rollbackItem : this.inventoryContents) {
+            try {
+                source.getInventory().setItem(rollbackItem.getSlot(), rollbackItem.read());
+            } catch (Exception e) {
+                e.printStackTrace(System.err);
+            }
+        }
+    }
 }

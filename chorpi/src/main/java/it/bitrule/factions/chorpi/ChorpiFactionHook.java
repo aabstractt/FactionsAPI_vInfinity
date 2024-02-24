@@ -22,7 +22,9 @@ import lombok.Data;
 import lombok.NonNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.HashSet;
 import java.util.Objects;
+import java.util.Set;
 import java.util.UUID;
 
 @Data
@@ -264,7 +266,9 @@ public final class ChorpiFactionHook implements FactionHook {
      * Tick the holograms!
      */
     public void tickHolograms() {
-        for (String key : this.hologramObjectCache.keys()) {
+        Set<String> keys = new HashSet<>(this.hologramObjectCache.keys());
+
+        for (String key : keys) {
             Hologram hologram = this.hologramObjectCache.findById(key).orElse(null);
             if (hologram == null) continue;
 
