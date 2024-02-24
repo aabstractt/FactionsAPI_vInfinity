@@ -22,7 +22,7 @@ public final class RollbackRegistry {
      * @param dbName the database
      */
     public void enable(@NonNull String dbName) {
-        if (this.repository == null) {
+        if (this.repository != null) {
             throw new IllegalStateException("The repository is already enabled!");
         }
 

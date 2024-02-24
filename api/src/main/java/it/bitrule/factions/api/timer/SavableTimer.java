@@ -1,6 +1,7 @@
 package it.bitrule.factions.api.timer;
 
 import cn.nukkit.Server;
+import it.bitrule.cyrus.shared.utils.DateUtils;
 import it.bitrule.factions.api.event.LoadProfileTimerEvent;
 import it.bitrule.factions.api.timer.model.TimerModel;
 import lombok.NonNull;
@@ -22,7 +23,8 @@ public abstract class SavableTimer extends TimestampTimer {
         return new TimerModel(
                 UUID.randomUUID().toString(),
                 this.id,
-                this.getRemaining()
+                -1L,
+                DateUtils.parseLong(this.timestamp)
         );
     }
 
@@ -38,8 +40,11 @@ public abstract class SavableTimer extends TimestampTimer {
         Class<? extends SavableTimer> clazz = ev.getTimerClass();
         if (clazz == null) return null;
 
+        String timestamp = model.getTimestamp();
+        long remaining = timestamp != null ? DateUtils.parseDate(timestamp) : System.currentTimeMillis() + model.getRemaining();
+
         try {
-            return clazz.getConstructor(int.class, long.class).newInstance(ev.getTimerId(), System.currentTimeMillis() + ev.getRemaining());
+            return clazz.getConstructor(int.class, long.class).newInstance(ev.getTimerId(), remaining);
         } catch (Exception e) {
             throw new RuntimeException(e);
         }

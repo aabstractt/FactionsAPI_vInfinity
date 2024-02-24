@@ -5,10 +5,13 @@ import lombok.Data;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 
+import javax.annotation.Nullable;
+
 @RequiredArgsConstructor @Data
 public final class TimerModel implements IModel {
 
     private final @NonNull String identifier;
     private final int id;
     private final long remaining;
+    private final @Nullable String timestamp;
 }
