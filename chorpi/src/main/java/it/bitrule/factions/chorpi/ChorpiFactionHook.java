@@ -272,13 +272,13 @@ public final class ChorpiFactionHook implements FactionHook {
             Hologram hologram = this.hologramObjectCache.findById(key).orElse(null);
             if (hologram == null) continue;
 
-            Profile profile = ServerRegistry.getInstance()
-                    .getProfileObjectCache()
+            Player nukkitPlayer = ServerRegistry.getInstance()
+                    .getPlayerObjectCache()
                     .findById(key)
                     .orElse(null);
-            if (profile == null) continue;
+            if (nukkitPlayer == null || !nukkitPlayer.isOnline()) continue;
 
-            profile.toNukkitPlayer().ifPresent(source -> hologram.move(source.getLocation().add(0, 3.3, 0)));
+            hologram.move(nukkitPlayer.getLocation().add(0, 3.3, 0));
         }
     }
 }

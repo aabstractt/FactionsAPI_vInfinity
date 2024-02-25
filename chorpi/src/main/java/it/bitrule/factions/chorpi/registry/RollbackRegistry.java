@@ -2,11 +2,12 @@ package it.bitrule.factions.chorpi.registry;
 
 import cn.nukkit.Player;
 import cn.nukkit.item.Item;
-import it.bitrule.cyrus.shared.utils.DateUtils;
+import com.mongodb.client.model.Filters;
 import it.bitrule.factions.chorpi.object.RollbackItem;
 import it.bitrule.factions.chorpi.object.RollbackModel;
 import it.bitrule.miwiklark.common.Miwiklark;
 import it.bitrule.miwiklark.common.repository.Repository;
+import it.bitrule.plorex.shared.utils.DateUtils;
 import it.bitrule.plorex.shared.utils.concurrency.Promise;
 import lombok.Getter;
 import lombok.NonNull;
@@ -16,6 +17,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 public final class RollbackRegistry {
 
@@ -43,7 +45,7 @@ public final class RollbackRegistry {
      * Create a new rollback model
      * @param source the player
      */
-    public void create(@NonNull Player source, @Nullable String killerName) {
+    public void create(@NonNull Player source, @Nullable String killerName, boolean temporarily) {
         List<RollbackItem> rollbackItems = new ArrayList<>();
         for (Map.Entry<Integer, Item> entry : source.getInventory().getContents().entrySet()) {
             try {
@@ -54,11 +56,13 @@ public final class RollbackRegistry {
         }
 
         this.update(new RollbackModel(
+                UUID.randomUUID().toString(),
                 source.getLoginChainData().getXUID(),
                 DateUtils.now(),
                 source.getPosition(),
                 rollbackItems,
-                killerName
+                killerName,
+                temporarily
         ));
     }
 
@@ -78,11 +82,31 @@ public final class RollbackRegistry {
      * Load the rollback model
      * @param xuid the xuid
      */
-    public @NonNull Promise<RollbackModel> fetch(@NonNull String xuid) {
+    public @NonNull Promise<List<RollbackModel>> fetch(@NonNull String xuid) {
         if (this.repository == null) {
             throw new IllegalStateException("The repository is not enabled!");
         }
 
-        return Promise.supplyAsync(() -> this.repository.findOne(xuid).orElse(null));
+        return Promise.supplyAsync(() -> this.repository.findMany(Filters.eq("xuid", xuid)));
+    }
+
+    /**
+     * Load the last rollback model
+     * @param xuid the xuid
+     * @param temporarily if the rollback is temporary
+     * @return the rollback model
+     */
+    public @NonNull Promise<RollbackModel> fetchLast(@NonNull String xuid, boolean temporarily) {
+        if (this.repository == null) {
+            throw new IllegalStateException("The repository is not enabled!");
+        }
+
+        return Promise.supplyAsync(() -> this.repository.findBy(
+                Filters.and(
+                        Filters.eq("xuid", xuid),
+                        Filters.eq("temporarily", temporarily)
+                ))
+                .orElse(null)
+        );
     }
 }

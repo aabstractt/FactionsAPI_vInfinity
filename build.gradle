@@ -35,9 +35,10 @@ subprojects {
         compileOnly this.libs.lombok.get()
         compileOnly this.libs.mot.get()
 
-        compileOnly this.libs.cyrusShared.get()
+        compileOnly this.libs.cyrusshared.get()
         compileOnly this.libs.plorexshared.get()
         compileOnly this.libs.miwiklark.get()
+        compileOnly this.libs.mongodb.get()
 
         annotationProcessor(this.libs.lombok.get())
     }

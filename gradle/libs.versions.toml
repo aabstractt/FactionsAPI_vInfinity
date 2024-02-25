@@ -1,5 +1,7 @@
 [versions]
 commons = "2023.1610.0"
+cyrus = "2023.1224.6"
+plorex = "2024.0223.3"
 
 [plugins]
 shadow = "com.github.johnrengelman.shadow:7.1.2"
@@ -16,13 +18,14 @@ googleCollections = "com.google.collections:google-collections:1.0"
 apacheCommons = "org.apache.commons:commons-lang3:3.0"
 annotations = "org.jetbrains:annotations:24.0.1"
 waterdog = "dev.waterdog.waterdogpe:waterdog:2.0.0-SNAPSHOT"
-powernukkitx = "cn.powernukkitx:powernukkitx:1.20.30-r1"
-cyrusServer = "it.bitrule.cyrus:server:2023.1109.0"
-cyrusShared = "it.bitrule.cyrus:shared:2023.1109.0"
-plorexserver = "it.bitrule.plorex:server:2023.1115.0"
-plorexshared = "it.bitrule.plorex:shared:2023.1201.1"
+mot = "cn.nukkit:nukkit:MOT-0.0.2"
 
-mot = "cn.nukkit:nukkit:MOT-SNAPSHOT"
-chorpi = "it.bitrule.chorpi:chorpi:2024.0222.9"
-miwiklark = "it.bitrule.miwiklark:miwiklark-core:2024.0115.8"
+plorexserver = { module = "it.bitrule.plorex:server", version.ref = "plorex" }
+plorexshared = { module = "it.bitrule.plorex:shared", version.ref = "plorex" }
+
+cyrusserver = { module = "it.bitrule.cyrus:server", version.ref = "cyrus" }
+cyrusshared = { module = "it.bitrule.cyrus:shared", version.ref = "cyrus" }
+
+chorpi = "it.bitrule.chorpi:chorpi:2024.0225.11"
+miwiklark = "it.bitrule.miwiklark:miwiklark-core:2024.0225.11"
 cronclux = "it.bitrule.cronclux:cronclux:2024.0222.5"
