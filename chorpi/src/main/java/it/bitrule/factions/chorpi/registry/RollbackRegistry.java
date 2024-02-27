@@ -109,4 +109,16 @@ public final class RollbackRegistry {
                 .orElse(null)
         );
     }
+
+    /**
+     * Delete the rollback model
+     * @param identifier the identifier
+     */
+    public void delete(@NonNull String identifier) {
+        if (this.repository == null) {
+            throw new IllegalStateException("The repository is not enabled!");
+        }
+
+        Promise.runAsync(() -> this.repository.delete(identifier));
+    }
 }

@@ -31,6 +31,20 @@ public interface FactionHook {
     boolean isSystemFaction(@NonNull Position position);
 
     /**
+     * Checks if the given position allows the usage of abilities.
+     * @param position The position to check.
+     * @return True if the given position allows the usage of abilities, false otherwise.
+     */
+    boolean hasFactionAbilities(@NonNull Position position);
+
+    /**
+     * Checks if the given position is a safe zone.
+     * @param position The position to check.
+     * @return True if the given position is a safe zone, false otherwise.
+     */
+    boolean isSafeZone(@NonNull Position position);
+
+    /**
      * Checks if the source player is a member of a faction
      * If is member of a faction, check if the target player is a member of the same faction
      * @param sourceXuid The XUID of the player to check.

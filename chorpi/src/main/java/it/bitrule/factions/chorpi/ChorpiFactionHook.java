@@ -5,7 +5,6 @@ import cn.nukkit.level.Position;
 import cn.nukkit.utils.TextFormat;
 import it.bitrule.chorpi.TranslationKey;
 import it.bitrule.chorpi.faction.Faction;
-import it.bitrule.chorpi.faction.FactionData;
 import it.bitrule.chorpi.profile.Profile;
 import it.bitrule.chorpi.registry.FactionRegistry;
 import it.bitrule.chorpi.registry.ServerRegistry;
@@ -26,6 +25,8 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
+
+import static it.bitrule.chorpi.faction.FactionData.Options;
 
 @Data
 public final class ChorpiFactionHook implements FactionHook {
@@ -60,7 +61,32 @@ public final class ChorpiFactionHook implements FactionHook {
     public boolean isSystemFaction(@NonNull Position position) {
         return FactionRegistry.getInstance()
                 .getFactionByPosition(position)
-                .filter(faction -> faction.getFactionData().hasOption(FactionData.Options.NO_ABILITIES))
+                .filter(Faction::isSystem)
+                .filter(faction -> !faction.getFactionData().getName().equalsIgnoreCase("Wilderness"))
+                .isPresent();
+    }
+
+    /**
+     * Checks if the given position allows the usage of abilities.
+     * @param position The position to check.
+     * @return True if the given position allows the usage of abilities, false otherwise.
+     */
+    public boolean hasFactionAbilities(@NonNull Position position) {
+        return FactionRegistry.getInstance()
+                .getFactionByPosition(position)
+                .filter(faction -> !faction.getFactionData().hasOption(Options.NO_ABILITIES))
+                .isPresent();
+    }
+
+    /**
+     * Checks if the given position is a safe zone.
+     * @param position The position to check.
+     * @return True if the given position is a safe zone, false otherwise.
+     */
+    public boolean isSafeZone(@NonNull Position position) {
+        return FactionRegistry.getInstance()
+                .getFactionByPosition(position)
+                .filter(faction -> faction.getFactionData().hasOption(Options.SAFE_ZONE))
                 .isPresent();
     }
 

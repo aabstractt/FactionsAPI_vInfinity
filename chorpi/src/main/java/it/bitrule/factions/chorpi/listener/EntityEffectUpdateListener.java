@@ -6,6 +6,7 @@ import cn.nukkit.event.EventHandler;
 import cn.nukkit.event.Listener;
 import cn.nukkit.event.entity.EntityEffectUpdateEvent;
 import cn.nukkit.potion.Effect;
+import it.bitrule.chorpi.registry.ServerRegistry;
 import it.bitrule.cronclux.entities.impl.Hologram;
 import it.bitrule.cronclux.entities.impl.line.HologramTextLine;
 import it.bitrule.cronclux.registry.HologramRegistry;
@@ -36,10 +37,22 @@ public final class EntityEffectUpdateListener implements Listener {
                 Hologram.LINE_SPACING
         ));
         hologram.setRenderDistance(20);
-        hologram.setRenderCondition(localPlayer -> this.factionHook.isFactionMember(
-                localPlayer.getXuid(),
-                ((Player) entity).getLoginChainData().getXUID()
-        ));
+        hologram.setRenderCondition(localPlayer -> {
+            if (localPlayer.getXuid().equalsIgnoreCase(((Player) entity).getLoginChainData().getXUID())) return false;
+
+            Player nukkitPlayer = ServerRegistry.getInstance()
+                    .getPlayerObjectCache()
+                    .findById(localPlayer.getXuid())
+                    .orElse(null);
+            if (nukkitPlayer == null || !nukkitPlayer.isOnline()) return false;
+
+            if (nukkitPlayer.isCreative()) return true;
+
+            return this.factionHook.isFactionMember(
+                    localPlayer.getXuid(),
+                    ((Player) entity).getLoginChainData().getXUID()
+            );
+        });
 
         hologram.mount((Player) entity);
 
