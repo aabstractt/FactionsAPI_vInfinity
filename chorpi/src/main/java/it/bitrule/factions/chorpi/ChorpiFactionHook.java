@@ -15,16 +15,13 @@ import it.bitrule.factions.api.FactionHook;
 import it.bitrule.factions.api.timer.SavableTimer;
 import it.bitrule.factions.api.timer.Timer;
 import it.bitrule.factions.api.timer.TimestampTimer;
-import it.bitrule.plorex.shared.utils.concurrency.LocalConcurrentObjectCache;
-import it.bitrule.plorex.shared.utils.concurrency.ObjectCache;
+import it.bitrule.stray.common.utils.concurrency.ConcurrentObjectCache;
+import it.bitrule.stray.common.utils.concurrency.ObjectCache;
 import lombok.Data;
 import lombok.NonNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.HashSet;
-import java.util.Objects;
-import java.util.Set;
-import java.util.UUID;
+import java.util.*;
 
 import static it.bitrule.chorpi.faction.FactionData.Options;
 
@@ -34,8 +31,8 @@ public final class ChorpiFactionHook implements FactionHook {
     /**
      * The hologram object cache
      */
-    private final @NonNull ObjectCache<String, Hologram> hologramObjectCache = new LocalConcurrentObjectCache<>();
-    private final @NonNull ObjectCache<Long, String> hologramXuidCache = new LocalConcurrentObjectCache<>();
+    private final @NonNull ObjectCache<String, Hologram> hologramObjectCache = new ConcurrentObjectCache<>();
+    private final @NonNull ObjectCache<Long, String> hologramXuidCache = new ConcurrentObjectCache<>();
 
     /**
      * Returns the name of the faction at the given position.
@@ -292,19 +289,16 @@ public final class ChorpiFactionHook implements FactionHook {
      * Tick the holograms!
      */
     public void tickHolograms() {
-        Set<String> keys = new HashSet<>(this.hologramObjectCache.keys());
+        Map<String, Hologram> hologramMap = new HashMap<>(this.hologramObjectCache.toMap());
 
-        for (String key : keys) {
-            Hologram hologram = this.hologramObjectCache.findById(key).orElse(null);
-            if (hologram == null) continue;
-
+        for (Map.Entry<String, Hologram> hologramEntry : hologramMap.entrySet()) {
             Player nukkitPlayer = ServerRegistry.getInstance()
                     .getPlayerObjectCache()
-                    .findById(key)
+                    .findById(hologramEntry.getKey())
                     .orElse(null);
             if (nukkitPlayer == null || !nukkitPlayer.isOnline()) continue;
 
-            hologram.move(nukkitPlayer.getLocation().add(0, 3.3, 0));
+            hologramEntry.getValue().move(nukkitPlayer.getLocation().add(0, 3.3, 0));
         }
     }
 }

@@ -1,7 +1,6 @@
 [versions]
-commons = "2023.1610.0"
 cyrus = "2023.1224.6"
-plorex = "2024.0223.3"
+stray = "2024.0301.1"
 
 [plugins]
 shadow = "com.github.johnrengelman.shadow:7.1.2"
@@ -20,12 +19,12 @@ annotations = "org.jetbrains:annotations:24.0.1"
 waterdog = "dev.waterdog.waterdogpe:waterdog:2.0.0-SNAPSHOT"
 mot = "cn.nukkit:nukkit:MOT-0.0.2"
 
-plorexserver = { module = "it.bitrule.plorex:server", version.ref = "plorex" }
-plorexshared = { module = "it.bitrule.plorex:shared", version.ref = "plorex" }
+stray-server = { module = "it.bitrule.stray:server", version.ref = "stray" }
+stray-common = { module = "it.bitrule.stray:common", version.ref = "stray" }
 
 cyrusserver = { module = "it.bitrule.cyrus:server", version.ref = "cyrus" }
 cyrusshared = { module = "it.bitrule.cyrus:shared", version.ref = "cyrus" }
 
-chorpi = "it.bitrule.chorpi:chorpi:2024.0225.11"
+chorpi = "it.bitrule.chorpi:chorpi:2024.0301.12"
 miwiklark = "it.bitrule.miwiklark:miwiklark-core:2024.0225.11"
-cronclux = "it.bitrule.cronclux:cronclux:2024.0222.5"
+cronclux = "it.bitrule.cronclux:cronclux:2024.0301.7"

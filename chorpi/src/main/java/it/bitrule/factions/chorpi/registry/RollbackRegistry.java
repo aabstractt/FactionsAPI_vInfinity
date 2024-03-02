@@ -7,8 +7,8 @@ import it.bitrule.factions.chorpi.object.RollbackItem;
 import it.bitrule.factions.chorpi.object.RollbackModel;
 import it.bitrule.miwiklark.common.Miwiklark;
 import it.bitrule.miwiklark.common.repository.Repository;
-import it.bitrule.plorex.shared.utils.DateUtils;
-import it.bitrule.plorex.shared.utils.concurrency.Promise;
+import it.bitrule.stray.common.utils.concurrency.Promise;
+import it.bitrule.stray.common.utils.date.DateUtils;
 import lombok.Getter;
 import lombok.NonNull;
 

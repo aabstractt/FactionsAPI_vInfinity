@@ -35,8 +35,7 @@ subprojects {
         compileOnly this.libs.lombok.get()
         compileOnly this.libs.mot.get()
 
-        compileOnly this.libs.cyrusshared.get()
-        compileOnly this.libs.plorexshared.get()
+        compileOnly this.libs.stray.common.get()
         compileOnly this.libs.miwiklark.get()
         compileOnly this.libs.mongodb.get()
 

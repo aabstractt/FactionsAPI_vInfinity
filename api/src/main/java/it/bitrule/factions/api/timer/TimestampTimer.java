@@ -1,6 +1,6 @@
 package it.bitrule.factions.api.timer;
 
-import it.bitrule.cyrus.shared.utils.DateUtils;
+import it.bitrule.stray.common.utils.date.DateUtils;
 import lombok.Getter;
 import org.jetbrains.annotations.Nullable;
 
