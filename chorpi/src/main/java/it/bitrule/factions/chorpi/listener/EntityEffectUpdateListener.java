@@ -28,6 +28,7 @@ public final class EntityEffectUpdateListener implements Listener {
         Entity entity = ev.getEntity();
         if (!(entity instanceof Player)) return;
 
+        if (!this.factionHook.isProfileLoaded(((Player) entity).getLoginChainData().getXUID())) return;
         if (this.factionHook.getHologramObjectCache().contains(((Player) entity).getLoginChainData().getXUID())) return;
 
         Hologram hologram = Hologram.create(entity.getLocation().add(0, 3.3, 0));
@@ -47,6 +48,11 @@ public final class EntityEffectUpdateListener implements Listener {
             if (nukkitPlayer == null || !nukkitPlayer.isOnline()) return false;
 
             if (nukkitPlayer.isCreative()) return true;
+
+            if (!((Player) entity).isOnline()) {
+                HologramRegistry.getInstance().removeActiveHologram(hologram.getSavableId());
+                return false;
+            }
 
             return this.factionHook.isFactionMember(
                     localPlayer.getXuid(),

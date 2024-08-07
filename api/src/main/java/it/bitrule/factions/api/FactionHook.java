@@ -54,6 +54,13 @@ public interface FactionHook {
     boolean isFactionMember(@NonNull String sourceXuid, @NonNull String targetXuid);
 
     /**
+     * Check if the profile is loaded
+     * @param sourceXuid The XUID of the player to check.
+     * @return True if the profile is loaded, false otherwise.
+     */
+    boolean isProfileLoaded(@NonNull String sourceXuid);
+
+    /**
      * Broadcast a message to the faction
      * @param source The player to check.
      * @param message The message to broadcast.

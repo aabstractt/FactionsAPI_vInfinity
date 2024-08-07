@@ -104,6 +104,21 @@ public final class ChorpiFactionHook implements FactionHook {
     }
 
     /**
+     * Check if the profile is loaded
+     *
+     * @param sourceXuid The XUID of the player to check.
+     * @return True if the profile is loaded, false otherwise.
+     */
+    @Override
+    public boolean isProfileLoaded(@NonNull String sourceXuid) {
+        return ServerRegistry.getInstance()
+                .getProfileObjectCache()
+                .findById(sourceXuid)
+                .map(Profile::isLoaded)
+                .orElse(false);
+    }
+
+    /**
      * Broadcast a message to the faction
      *
      * @param source  The player to check.
@@ -252,25 +267,22 @@ public final class ChorpiFactionHook implements FactionHook {
         if (viewerProfile == null || !viewerProfile.isLoaded() || sourceProfile == null || !sourceProfile.isLoaded()) return TextFormat.RED + sourceName;
         if (sourceProfile.hasTimer(StartingTimer.ID)) return TextFormat.GOLD + sourceName;
 
-        UUID factionId = sourceProfile.getProfileData().getFactionId();
-        if (factionId == null) return TextFormat.RED + sourceName;
-
         Faction faction = FactionRegistry.getInstance()
-                .getFactionById(factionId)
+                .getFactionByPlayer(sourceXuid)
                 .orElse(null);
         if (faction == null) return TextFormat.RED + sourceName;
 
-        Faction viewerFaction = viewerProfile.getProfileData().getFactionId() != null ? FactionRegistry.getInstance()
-                .getFactionById(viewerProfile.getProfileData().getFactionId())
-                .orElse(null) : null;
+        Faction viewerFaction = FactionRegistry.getInstance()
+                .getFactionByPlayer(viewerXuid)
+                .orElse(null);
 
         TranslationKey translationKey;
         Timer timer = sourceProfile.getTimer(ArcherMarkTimer.ID);
         if (timer instanceof ArcherMarkTimer && ((ArcherMarkTimer) timer).isEnemy(viewerProfile)) {
             translationKey = TranslationKey.FACTION_ARCHER_MARKED_NAME_TAG;
-        } else if (viewerFaction != null && viewerFaction.isFactionFocused(factionId)) {
+        } else if (viewerFaction != null && viewerFaction.isFactionFocused(faction.getConvertedId())) {
             translationKey = TranslationKey.FACTION_OPPONENT_FOCUSED_NAME_TAG;
-        } else if (Objects.equals(factionId, viewerProfile.getProfileData().getFactionId())) {
+        } else if (viewerFaction != null && viewerFaction.getMember(sourceXuid) != null) {
             translationKey = TranslationKey.FACTION_TEAM_NAME_TAG;
         } else {
             translationKey = TranslationKey.FACTION_OPPONENT_NAME_TAG;
