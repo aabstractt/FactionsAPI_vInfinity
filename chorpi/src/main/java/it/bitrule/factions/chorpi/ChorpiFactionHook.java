@@ -109,7 +109,6 @@ public final class ChorpiFactionHook implements FactionHook {
      * @param sourceXuid The XUID of the player to check.
      * @return True if the profile is loaded, false otherwise.
      */
-    @Override
     public boolean isProfileLoaded(@NonNull String sourceXuid) {
         return ServerRegistry.getInstance()
                 .getProfileObjectCache()

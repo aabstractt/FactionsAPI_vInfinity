@@ -4,8 +4,7 @@ import it.bitrule.miwiklark.common.repository.model.IModel;
 import lombok.Data;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
-
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 @RequiredArgsConstructor @Data
 public final class TimerModel implements IModel {
