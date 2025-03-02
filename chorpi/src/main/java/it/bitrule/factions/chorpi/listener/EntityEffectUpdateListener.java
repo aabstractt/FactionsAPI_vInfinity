@@ -2,11 +2,12 @@ package it.bitrule.factions.chorpi.listener;
 
 import cn.nukkit.Player;
 import cn.nukkit.entity.Entity;
+import cn.nukkit.entity.effect.Effect;
+import cn.nukkit.entity.effect.EffectType;
 import cn.nukkit.event.EventHandler;
 import cn.nukkit.event.Listener;
 import cn.nukkit.event.entity.EntityEffectUpdateEvent;
-import cn.nukkit.potion.Effect;
-import it.bitrule.chorpi.registry.ServerRegistry;
+import it.bitrule.enigma.registry.ServerRegistry;
 import it.bitrule.cronclux.entities.impl.Hologram;
 import it.bitrule.cronclux.entities.impl.line.HologramTextLine;
 import it.bitrule.cronclux.registry.HologramRegistry;
@@ -23,7 +24,7 @@ public final class EntityEffectUpdateListener implements Listener {
     @EventHandler
     public void onEntityEffectUpdateEvent(@NonNull EntityEffectUpdateEvent ev) {
         Effect effect = ev.getNewEffect();
-        if (effect.getId() != Effect.INVISIBILITY) return;
+        if (effect.getType() != EffectType.INVISIBILITY) return;
 
         Entity entity = ev.getEntity();
         if (!(entity instanceof Player)) return;

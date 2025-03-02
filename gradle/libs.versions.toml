@@ -1,15 +1,15 @@
 [versions]
-cyrus = "2023.1224.6"
-stray = "2024.0301.1"
+stray = "2025.0301.3BETA"
+it-unimi-dsi-fastutil = "8.5.12"
 
 [plugins]
-shadow = "com.github.johnrengelman.shadow:7.1.2"
-spotless = "com.diffplug.spotless:6.17.0"
-bukkitPluginYAML = "net.minecrell.plugin-yml.bukkit:0.5.1"
-nukkitPluginYAML = "net.minecrell.plugin-yml.nukkit:0.5.1"
+shadow = "com.github.johnrengelman.shadow:8.1.1"
+spotless = "com.diffplug.spotless:7.0.0.BETA4"
+nukkitPluginYAML = "net.minecrell.plugin-yml.nukkit:0.6.0"
 
 [libraries]
-lombok = "org.projectlombok:lombok:1.18.24"
+fastutil = { module = "it.unimi.dsi:fastutil", version.ref = "it-unimi-dsi-fastutil" }
+lombok = "org.projectlombok:lombok:1.18.36"
 mongodb = "org.mongodb:mongodb-driver-sync:4.8.1"
 gson = "com.google.code.gson:gson:2.10.1"
 jedis = "redis.clients:jedis:2.10.2"
@@ -19,12 +19,8 @@ annotations = "org.jetbrains:annotations:24.0.1"
 waterdog = "dev.waterdog.waterdogpe:waterdog:2.0.0-SNAPSHOT"
 mot = "cn.nukkit:nukkit:MOT-0.0.2"
 
-stray-server = { module = "it.bitrule.stray:server", version.ref = "stray" }
-stray-common = { module = "it.bitrule.stray:common", version.ref = "stray" }
+stray-utils = { module = "it.bitrule.stray:utils", version.ref = "stray" }
 
-cyrusserver = { module = "it.bitrule.cyrus:server", version.ref = "cyrus" }
-cyrusshared = { module = "it.bitrule.cyrus:shared", version.ref = "cyrus" }
-
-chorpi = "it.bitrule.chorpi:chorpi:2024.0301.12"
+chorpi = "it.bitrule.enigma:enigma:2025.0111.1BETA"
 miwiklark = "it.bitrule.miwiklark:miwiklark-core:2024.0225.11"
 cronclux = "it.bitrule.cronclux:cronclux:2024.0301.7"

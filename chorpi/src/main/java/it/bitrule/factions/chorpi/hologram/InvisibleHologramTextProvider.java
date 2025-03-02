@@ -43,7 +43,7 @@ public final class InvisibleHologramTextProvider implements TextProvider {
      */
     @Override
     public @NonNull String getOriginalName() {
-        return null;
+        return "";
     }
 
     /**
@@ -53,6 +53,6 @@ public final class InvisibleHologramTextProvider implements TextProvider {
      */
     @Override
     public @NonNull String getMainText() {
-        return null;
+        return "";
     }
 }

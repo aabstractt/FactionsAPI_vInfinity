@@ -34,13 +34,13 @@ subprojects {
         compileOnly this.libs.annotations.get()
         compileOnly this.libs.lombok.get()
 
-        compileOnly this.libs.stray.common.get()
+        compileOnly this.libs.stray.utils.get()
         compileOnly this.libs.miwiklark.get()
         compileOnly this.libs.mongodb.get()
 
         annotationProcessor(this.libs.lombok.get())
 
-        compileOnly files("../libs/nukkit.jar")
+        compileOnly files("../libs/powernukkit.jar")
     }
 
     java {
