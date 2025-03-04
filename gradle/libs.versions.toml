@@ -21,6 +21,6 @@ mot = "cn.nukkit:nukkit:MOT-0.0.2"
 
 stray-utils = { module = "it.bitrule.stray:utils", version.ref = "stray" }
 
-chorpi = "it.bitrule.enigma:enigma:2025.0111.1BETA"
+chorpi = "it.bitrule.chorpi:chorpi:2024.0218-DEV"
 miwiklark = "it.bitrule.miwiklark:miwiklark-core:2024.0225.11"
 cronclux = "it.bitrule.cronclux:cronclux:2024.0301.7"

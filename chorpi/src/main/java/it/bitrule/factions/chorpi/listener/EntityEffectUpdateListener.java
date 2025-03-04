@@ -7,7 +7,7 @@ import cn.nukkit.entity.effect.EffectType;
 import cn.nukkit.event.EventHandler;
 import cn.nukkit.event.Listener;
 import cn.nukkit.event.entity.EntityEffectUpdateEvent;
-import it.bitrule.enigma.registry.ServerRegistry;
+import it.bitrule.chorpi.registry.ServerRegistry;
 import it.bitrule.cronclux.entities.impl.Hologram;
 import it.bitrule.cronclux.entities.impl.line.HologramTextLine;
 import it.bitrule.cronclux.registry.HologramRegistry;

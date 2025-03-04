@@ -3,13 +3,13 @@ package it.bitrule.factions.chorpi;
 import cn.nukkit.Player;
 import cn.nukkit.level.Position;
 import cn.nukkit.utils.TextFormat;
-import it.bitrule.enigma.TranslationKey;
-import it.bitrule.enigma.faction.Faction;
-import it.bitrule.enigma.profile.Profile;
-import it.bitrule.enigma.registry.FactionRegistry;
-import it.bitrule.enigma.registry.ServerRegistry;
-import it.bitrule.enigma.timer.impl.ArcherMarkTimer;
-import it.bitrule.enigma.timer.impl.StartingTimer;
+import it.bitrule.chorpi.TranslationKey;
+import it.bitrule.chorpi.faction.Faction;
+import it.bitrule.chorpi.profile.Profile;
+import it.bitrule.chorpi.registry.FactionRegistry;
+import it.bitrule.chorpi.registry.ServerRegistry;
+import it.bitrule.chorpi.timer.impl.ArcherMarkTimer;
+import it.bitrule.chorpi.timer.impl.StartingTimer;
 import it.bitrule.cronclux.entities.impl.Hologram;
 import it.bitrule.factions.api.FactionHook;
 import it.bitrule.factions.api.timer.SavableTimer;
@@ -23,7 +23,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
 
-import static it.bitrule.enigma.faction.FactionData.Options;
+import static it.bitrule.chorpi.faction.FactionData.Options;
 
 @Data
 public final class ChorpiFactionHook implements FactionHook {
